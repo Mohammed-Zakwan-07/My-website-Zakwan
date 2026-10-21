@@ -1,35 +1,38 @@
 import { SKILLS } from "../data/Content";
-import SectionLabel from "./SectionLabel";
-import SkillList from "./SkillList";
 
 export default function About() {
   return (
-    <section id="about" className="section about">
-      <SectionLabel number="02" label="About" />
+    <section id="about" aria-labelledby="about-heading">
+      <div className="section">
+        <hr className="section-rule" />
 
-      <div className="about-grid">
-        <h2>
-          I like understanding
-          <br />
-          <em>how things work.</em>
-        </h2>
+        <div style={{ marginTop: "56px" }}>
+          <h2 className="about-heading" id="about-heading">
+            About
+          </h2>
 
-        <div className="about-copy">
-          <p>
-            I'm a BCA student interested in building useful software and
-            understanding the data behind it.
-          </p>
+          <div className="about-body">
+            <p>
+              I'm a BCA student at St. Joseph's University, Bengaluru,
+              interested in building useful software and understanding the
+              data behind it. My work moves between frontend development,
+              machine learning, databases, and problem-solving.
+            </p>
+            <p>
+              I learn best by building things rather than keeping
+              everything inside tutorials — which is why most of what I
+              know came from shipping actual projects.
+            </p>
+          </div>
 
-          <p>
-            My work moves between frontend development, machine learning,
-            databases and problem solving. I learn best by building things
-            rather than keeping everything inside tutorials.
-          </p>
-
-          <div className="skills">
-            <SkillList title="Core" skills={SKILLS.core} />
-
-            <SkillList title="Familiar" skills={SKILLS.familiar} />
+          {/* Capabilities — grouped, compact */}
+          <div className="skills-grid" role="list" aria-label="Capabilities">
+            {SKILLS.map((group) => (
+              <div className="skill-row" key={group.category} role="listitem">
+                <div className="skill-category">{group.category}</div>
+                <div className="skill-items">{group.items.join(", ")}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

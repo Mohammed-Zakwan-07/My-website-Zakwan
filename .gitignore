@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Temporary test & CLI logs
+.playwright-cli/
+
+# Agent skills and tooling
+.agents/
+skills-lock.json
+PRODUCT.md
+
+

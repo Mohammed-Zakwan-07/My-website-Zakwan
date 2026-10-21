@@ -2,36 +2,38 @@ import { CONTACT } from "../data/Content";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
-      <div className="hero-index">01 / PORTFOLIO</div>
+    <>
+      {/* Skip to main content — accessibility */}
+      <a
+        href="#work"
+        className="skip-link"
+      >
+        Skip to content
+      </a>
 
-      <div className="hero-content">
-        <p className="eyebrow">Computer Applications · Data · Development</p>
+      <section id="hero" aria-label="Introduction">
+        <div className="hero">
+          <div className="hero-topline">
+            <span>Mohammed Zakwan</span>
+            <span className="sep" aria-hidden="true">/</span>
+            <span>Developer</span>
+            <span className="sep" aria-hidden="true">/</span>
+            <span>Bengaluru, India</span>
+          </div>
 
-        <h1>
-          Mohammed
-          <br />
-          <em>Zakwan.</em>
-        </h1>
+          <h1>I build software. I study how it works.</h1>
 
-        <p className="hero-description">
-          BCA student building at the intersection of software development,
-          data and machine learning.
-        </p>
+          <p className="hero-description">
+            I'm a BCA student exploring software engineering and data
+            through practical projects and problem-solving.
+          </p>
 
-        <div className="hero-actions">
-          <a href="#work">View selected work</a>
-          <a href={`mailto:${CONTACT.email}`}>Get in touch ↗</a>
+          <nav aria-label="Quick navigation" className="hero-links">
+            <a href="#work">View selected work</a>
+            <a href={`mailto:${CONTACT.email}`}>Get in touch</a>
+          </nav>
         </div>
-      </div>
-
-      <div className="hero-meta">
-        <span>Based in</span>
-        <strong>Bengaluru, India</strong>
-
-        <span>Currently</span>
-        <strong>BCA · 2024—2027</strong>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
