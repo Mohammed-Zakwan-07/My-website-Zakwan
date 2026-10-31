@@ -1,88 +1,77 @@
-import { EDUCATION, CERTIFICATIONS, TIMELINE } from "../data/Content";
-
-function TimelineSection({ items }) {
-  return (
-    <div className="timeline">
-      <div className="timeline-label">The path so far</div>
-      <ol className="timeline-list" aria-label="Timeline">
-        {items.map((item, i) => (
-          <li className="timeline-entry" key={i}>
-            <span className="timeline-year">{item.year}</span>
-            <div>
-              <h4>{item.title}</h4>
-              <p>{item.note}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
+import { CERTIFICATIONS, EDUCATION, TIMELINE } from "../data/Content";
 
 export default function Education() {
   return (
-    <section id="background" aria-labelledby="education-heading">
-      <div className="section">
-        <hr className="section-rule" />
-
-        <div style={{ marginTop: "56px" }}>
-          {/* Header */}
-          <header className="education-header">
-            <p className="education-period">{EDUCATION.period}</p>
-            <h2 className="education-degree" id="education-heading">
-              {EDUCATION.degree}
+    <section id="background" className="section" aria-labelledby="background-heading">
+      <div className="section-inner">
+        <header className="section-head">
+          <p className="section-label">
+            <span className="section-label-num">04</span>
+            Background
+          </p>
+          <div className="section-head-grid">
+            <h2 className="section-title" id="background-heading">
+              Background.
             </h2>
+            <p className="section-lede">
+              A degree in progress, a machine learning course, and the work
+              that came out of both.
+            </p>
+          </div>
+        </header>
+
+        <div className="background-grid">
+          <div className="education-block">
+            <span className="mono">Education</span>
+            <h3>{EDUCATION.degree}</h3>
             <p className="education-school">{EDUCATION.school}</p>
-          </header>
 
-          {/* Stats row */}
-          <div className="education-stats">
-            {/* CGPA */}
-            <div>
-              <div className="stat-block-label">CGPA</div>
+            <dl className="education-meta">
               <div>
-                <span className="cgpa-value">{EDUCATION.cgpa}</span>
-                <span className="cgpa-denominator">/ {EDUCATION.cgpaOutOf}</span>
+                <dt className="mono">Period</dt>
+                <dd>{EDUCATION.period}</dd>
               </div>
-            </div>
+              <div>
+                <dt className="mono">CGPA</dt>
+                <dd>
+                  {EDUCATION.cgpa}
+                  <span> / {EDUCATION.cgpaOutOf}</span>
+                </dd>
+              </div>
+            </dl>
 
-            {/* Semester breakdown */}
-            <div>
-              <div className="stat-block-label">Semester breakdown</div>
-              <ul className="semester-list">
-                {EDUCATION.semesters.map((sem) => (
-                  <li key={sem.label} className="semester-item">
-                    {sem.label}
-                    <span className="semester-score">{sem.score}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="education-coursework">
+              <span className="mono">Coursework</span>
+              {EDUCATION.coursework}
+            </p>
           </div>
 
-          {/* Coursework */}
-          <div className="coursework-section">
-            <div className="coursework-label">Coursework</div>
-            <div className="course-list" role="list" aria-label="Coursework">
-              {EDUCATION.coursework.map((course) => (
-                <span key={course} role="listitem">{course}</span>
+          <div className="timeline">
+            <span className="mono">Path</span>
+            <ol className="timeline-list">
+              {TIMELINE.map((item) => (
+                <li key={item.title}>
+                  <span className="timeline-year">{item.year}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.note}</p>
+                  </div>
+                </li>
               ))}
+            </ol>
+          </div>
+        </div>
+
+        {CERTIFICATIONS.map((certification) => (
+          <div className="certification" key={certification.title}>
+            <span className="mono">Certification</span>
+            <div>
+              <h3>{certification.title}</h3>
+              <p className="certification-issuer">{certification.issuer}</p>
+              <p>{certification.note}</p>
             </div>
           </div>
-
-          {/* Certifications */}
-          {CERTIFICATIONS.map((cert) => (
-            <div key={cert.title} className="certification-block">
-              <div className="stat-block-label">Certification</div>
-              <h3 className="certification-title">{cert.title}</h3>
-              <p className="certification-issuer">{cert.issuer}</p>
-              <p className="certification-note">{cert.note}</p>
-            </div>
-          ))}
-
-          {/* Timeline */}
-          <TimelineSection items={TIMELINE} />
-        </div>
+        ))}
       </div>
     </section>
   );

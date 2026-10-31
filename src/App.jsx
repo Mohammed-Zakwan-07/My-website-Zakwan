@@ -9,6 +9,9 @@ import Footer from "./components/Footer";
 export default function App() {
   return (
     <>
+      <a href="#work" className="skip-link">
+        Skip to selected work
+      </a>
       <Navbar />
       <main id="top">
         <Hero />

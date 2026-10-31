@@ -1,9 +1,14 @@
 export default function Footer() {
   const year = new Date().getFullYear();
+
   return (
     <footer className="footer">
-      <span>© {year} Mohammed Zakwan</span>
-      <a href="#top">Back to top</a>
+      <div className="footer-inner">
+        <span className="footer-name">Mohammed Zakwan</span>
+        <span className="mono">Bengaluru, India</span>
+        <span className="mono">© {year}</span>
+        <a href="#top">Back to top</a>
+      </div>
     </footer>
   );
 }

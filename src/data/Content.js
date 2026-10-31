@@ -10,71 +10,74 @@ export const NAV_ITEMS = [
 
 export const PROJECTS = [
   {
-    name: "RentIt",
-    kicker: "Full-stack application",
-    description:
-      "End-to-end vehicle rental platform — authentication, live booking flow, admin dashboard. React frontend talks to a Node/Express API backed by a relational MySQL schema for bookings, vehicles, and users.",
-    detail:
-      "Designed the booking state machine to handle concurrent reservations without double-booking — a race condition problem solved with row-level locking in MySQL transactions.",
-    tech: ["React", "Node.js", "Express", "MySQL"],
-    code: "https://github.com/Mohammed-Zakwan-07/Rentit",
-    layout: "featured",
-  },
-  {
     name: "Cancer Classification",
-    kicker: "Supervised ML",
+    kicker: "Supervised classification",
     description:
-      "Compares Logistic Regression, Decision Tree, KNN, and XGBoost on the Wisconsin Breast Cancer dataset. Feature selection, cross-validation, and hyperparameter tuning across four model families — XGBoost won on F1.",
+      "Four classifiers — logistic regression, XGBoost, a pruned decision tree, and KNN — benchmarked on the Wisconsin Breast Cancer dataset.",
     detail:
-      "Explored the bias-variance tradeoff by contrasting Decision Tree overfitting against regularised XGBoost, using stratified k-fold to ensure balanced class representation in every split.",
-    tech: ["Python", "Scikit-learn", "XGBoost"],
+      "Every model was scored on the same 20% holdout. The decision tree was capped at depth 5 with a minimum of 10 samples per split to keep it from memorising the training set, and the four results were ranked side by side.",
+    tech: ["Python", "Scikit-learn", "XGBoost", "Matplotlib"],
     code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/Cancer-classification.py",
-    layout: "wide",
+    layout: "lead",
   },
   {
     name: "Computer Price Prediction",
     kicker: "Regression modelling",
     description:
-      "Predicts computer prices from hardware specs. Explored multicollinearity, applied polynomial and regularised regression to improve generalisation.",
+      "Predicts computer prices from hardware specifications, comparing a linear baseline against a configured XGBoost regressor.",
     detail:
-      "Diagnosed multicollinearity with VIF and addressed it through Ridge regularisation, reducing prediction error on held-out data.",
-    tech: ["Python", "Pandas", "Regression"],
-    code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs",
+      "Boolean hardware flags were encoded by hand, then residuals and coefficients were inspected to see where the linear model broke down. XGBoost was configured with 300 estimators, depth 4, and a 0.05 learning rate.",
+    tech: ["Python", "Pandas", "Scikit-learn", "XGBoost"],
+    code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/computer_price_prediction.py",
     layout: "compact",
   },
   {
-    name: "LeetCode Log",
-    kicker: "Problem-solving practice",
+    name: "Telecom Churn Prediction",
+    kicker: "Churn classification",
     description:
-      "Every solved problem, tracked — organised by pattern (sliding window, two pointer, dynamic programming) rather than difficulty, to build transferable intuition.",
+      "Flags customers likely to churn from call-usage, plan, and state-level data using an XGBoost classifier.",
     detail:
-      "Pattern-first organisation rather than difficulty-first — grouping problems by technique makes it easier to recognise the same structure in new problems.",
-    tech: ["DSA", "Problem Solving"],
-    code: "https://github.com/Mohammed-Zakwan-07/My-LeetCode",
+      "Plan flags were binary-encoded and states one-hot encoded before training. Because churn is the minority class, the confusion matrix and per-class precision and recall were read alongside accuracy.",
+    tech: ["Python", "Pandas", "XGBoost", "Seaborn"],
+    code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/telecom_churn_prediction.py",
+    layout: "compact",
+  },
+  {
+    name: "Titanic Survival Prediction",
+    kicker: "Model comparison",
+    description:
+      "Two takes on Titanic survival — a depth-limited decision tree and a regularised XGBoost model — with missing ages and ports imputed first.",
+    detail:
+      "XGBoost used 300 estimators, depth 4, subsampling, and L1/L2 penalties; the decision tree's splits were plotted to check what it had learned. Both were scored on the same holdout, then used to classify a sample passenger.",
+    tech: ["Python", "Scikit-learn", "XGBoost", "Seaborn"],
+    code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/titanic_survival_prediction_XGboost.py",
     layout: "compact",
   },
 ];
 
+export const PRACTICE = {
+  name: "LeetCode Log",
+  description:
+    "Solved problems organised by pattern — sliding window, two pointers, dynamic programming — rather than by difficulty.",
+  code: "https://github.com/Mohammed-Zakwan-07/My-LeetCode",
+};
+
 export const SKILLS = [
   {
     category: "Languages",
-    items: ["Python", "Java", "C / C++", "JavaScript", "SQL"],
+    items: ["Python", "SQL", "Java", "C / C++"],
   },
   {
     category: "Data & ML",
-    items: ["Pandas", "NumPy", "Scikit-learn", "XGBoost", "Matplotlib", "Power BI"],
+    items: ["Pandas", "NumPy", "Scikit-learn", "XGBoost", "Matplotlib", "Seaborn"],
   },
   {
-    category: "Web",
-    items: ["React", "Node.js", "Express", "Tailwind CSS"],
-  },
-  {
-    category: "Databases",
-    items: ["MySQL"],
+    category: "Methods",
+    items: ["Classification", "Regression", "Feature engineering", "Model evaluation"],
   },
   {
     category: "Tools",
-    items: ["Git", "Figma", "DSA"],
+    items: ["Jupyter", "Git", "Power BI", "MySQL"],
   },
 ];
 
@@ -86,61 +89,40 @@ export const TIMELINE = [
   },
   {
     year: "2025",
-    title: "Went deeper into ML and DSA",
-    note: "Completed a Machine Learning course, shipped Cancer Classification and Computer Price Prediction, started the LeetCode log.",
+    title: "Went deep into machine learning",
+    note: "Completed a Machine Learning course and worked through classification and regression end to end — breast cancer, computer pricing, telecom churn, and Titanic survival.",
   },
   {
     year: "2026",
-    title: "Went full-stack",
-    note: "Built RentIt end-to-end — React frontend, Node/Express API, MySQL database.",
+    title: "Focused on evaluation",
+    note: "Tuning XGBoost, comparing models on shared holdouts, and learning to read precision, recall, and residuals properly.",
   },
   {
     year: "Now",
-    title: "Sharpening both tracks",
-    note: "CGPA 8.39/10, building across ML and frontend, open to internships.",
+    title: "Open to ML / AI internships",
+    note: "Building ML projects end to end and looking for a team to learn from.",
   },
 ];
 
 export const EDUCATION = {
-  degree: "Bachelor of Computer Applications (BCA)",
+  degree: "Bachelor of Computer Applications",
   school: "St. Joseph's University, Bengaluru",
   period: "2024 – 2027",
-  grade: { label: "Latest (Sem 4)", score: "8.23 / 10" },
   cgpa: "8.39",
   cgpaOutOf: "10",
-  semesters: [
-    { label: "Sem 1", score: "8.08" },
-    { label: "Sem 2", score: "8.73" },
-    { label: "Sem 3", score: "8.53" },
-    { label: "Sem 4", score: "8.23" },
-  ],
-  coursework: [
-    "Data Structures",
-    "Algorithms",
-    "Database Management",
-    "Blockchain",
-    "Software Engineering",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Probability & Statistics",
-    "Operating Systems",
-    "Computer Networks",
-    "Cloud Computing (AWS)",
-    "UI/UX",
-  ],
+  coursework: "Data structures, algorithms, databases, machine learning, operating systems, networks, cloud computing.",
 };
 
 export const CERTIFICATIONS = [
   {
     title: "Machine Learning Course",
     issuer: "St. Joseph's University, Bengaluru",
-    note: "Hands-on training in data cleaning, preprocessing, feature engineering, and building regression/classification models with Python and Scikit-learn.",
+    note: "Hands-on training in data cleaning, preprocessing, feature engineering, and building regression and classification models with Python and Scikit-learn.",
   },
 ];
 
 export const CONTACT = {
   email: "zakwanmd16@gmail.com",
-  phone: "+91 91089 58963",
   github: "https://github.com/Mohammed-Zakwan-07",
   linkedin: "https://www.linkedin.com/in/mohammed-zakwan-c67",
 };

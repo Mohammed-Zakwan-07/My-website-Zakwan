@@ -1,80 +1,77 @@
-import { PROJECTS } from "../data/Content";
+import { PRACTICE, PROJECTS } from "../data/Content";
 
-function FeaturedProject({ project, index }) {
-  if (!project) return null;
-  const tech = project.tech || [];
+function TechList({ items }) {
   return (
-    <article className="project-featured" aria-label={`Featured project: ${project.name}`}>
-      {/* Left column — name and context */}
-      <div className="project-featured-header">
-        <span className="project-index" aria-hidden="true">
-          {String(index).padStart(2, "0")}
-        </span>
-        <span className="project-context">{project.kicker}</span>
-        <h3>{project.name}</h3>
-      </div>
-
-      {/* Right column — description, detail, and links */}
-      <div className="project-featured-body">
-        <p>{project.description}</p>
-        {project.detail && (
-          <p className="project-detail">{project.detail}</p>
-        )}
-
-        <div className="project-footer">
-          <div className="project-tags" aria-label="Technologies">
-            {tech.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-          <div className="project-actions">
-            {project.code && (
-              <a href={project.code} target="_blank" rel="noreferrer">
-                View source
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
+    <ul className="tech-list" aria-label="Technologies used">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
 
-function WideProject({ project, index }) {
-  if (!project) return null;
-  const tech = project.tech || [];
+function ProjectLinks({ project }) {
   return (
-    <article className="project-wide" aria-label={project.name}>
-      <div className="project-wide-header">
-        <span className="project-index" aria-hidden="true">
-          {String(index).padStart(2, "0")}
-        </span>
-        <span className="project-context">{project.kicker}</span>
-        <h3>{project.name}</h3>
-      </div>
+    <div className="project-actions">
+      {project.code && (
+        <a
+          href={project.code}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`View the source for ${project.name}`}
+        >
+          View source
+        </a>
+      )}
+    </div>
+  );
+}
 
-      <div className="project-wide-body">
-        <div>
-          <p>{project.description}</p>
-          {project.detail && (
-            <p className="project-detail">{project.detail}</p>
-          )}
-        </div>
-        <div>
-          <div className="project-footer">
-            <div className="project-tags" aria-label="Technologies">
-              {tech.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-            <div className="project-actions">
-              {project.code && (
-                <a href={project.code} target="_blank" rel="noreferrer">
-                  View source
-                </a>
-              )}
-            </div>
-          </div>
+function ModellingNote({ detail }) {
+  if (!detail) return null;
+  return (
+    <div className="project-note">
+      <span className="project-note-label">Modelling note</span>
+      <p>{detail}</p>
+    </div>
+  );
+}
+
+function ProjectMeta({ project, index }) {
+  return (
+    <div className="project-meta">
+      <span className="project-num">{String(index + 1).padStart(2, "0")}</span>
+      <span className="project-kicker">{project.kicker}</span>
+      <span className="project-meta-rule" aria-hidden="true" />
+    </div>
+  );
+}
+
+function ProjectBody({ project }) {
+  return (
+    <>
+      <div className="project-copy">
+        <p className="project-description">{project.description}</p>
+        <ModellingNote detail={project.detail} />
+      </div>
+      <div className="project-foot">
+        <TechList items={project.tech} />
+        <ProjectLinks project={project} />
+      </div>
+    </>
+  );
+}
+
+function LeadProject({ project, index }) {
+  return (
+    <article className="project project--lead" aria-labelledby={`project-${index}`}>
+      <ProjectMeta project={project} index={index} />
+      <div className="project-grid">
+        <h3 className="project-title" id={`project-${index}`}>
+          {project.name}
+        </h3>
+        <div className="project-body">
+          <ProjectBody project={project} />
         </div>
       </div>
     </article>
@@ -82,84 +79,71 @@ function WideProject({ project, index }) {
 }
 
 function CompactProject({ project, index }) {
-  if (!project) return null;
-  const tech = project.tech || [];
   return (
-    <article className="project-compact">
-      <div className="project-compact-header">
-        <span className="project-index" aria-hidden="true">
-          {String(index).padStart(2, "0")}
-        </span>
-        <span className="project-context">{project.kicker}</span>
-        <h3>{project.name}</h3>
-      </div>
-
-      <div className="project-compact-body">
-        <p>{project.description}</p>
-
-        <div className="project-footer" style={{ marginTop: "8px" }}>
-          <div className="project-tags" aria-label="Technologies">
-            {tech.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-          <div className="project-actions">
-            {project.code && (
-              <a href={project.code} target="_blank" rel="noreferrer">
-                View source
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
+    <article className="project project--compact" aria-labelledby={`project-${index}`}>
+      <ProjectMeta project={project} index={index} />
+      <h3 className="project-title" id={`project-${index}`}>
+        {project.name}
+      </h3>
+      <ProjectBody project={project} />
     </article>
   );
 }
 
 export default function Work() {
-  // Sort projects into layout categories
-  const featured = PROJECTS.find((p) => p.layout === "featured");
-  const wide = PROJECTS.filter((p) => p.layout === "wide");
-  const compact = PROJECTS.filter((p) => p.layout === "compact");
+  const lead = PROJECTS.find((project) => project.layout === "lead");
+  const compact = PROJECTS.filter((project) => project.layout === "compact");
 
-  // Global index counter for numbered indices
-  let idx = 0;
-  const featuredIdx = featured ? ++idx : 0;
+  let index = 0;
 
   return (
-    <section id="work" aria-labelledby="work-heading">
-      <div className="section">
-        <hr className="section-rule" />
-
-        <div style={{ marginTop: "56px" }}>
-          <div className="work-intro">
-            <h2 className="work-heading" id="work-heading">
-              Selected work
+    <section id="work" className="section" aria-labelledby="work-heading">
+      <div className="section-inner">
+        <header className="section-head">
+          <p className="section-label">
+            <span className="section-label-num">02</span>
+            Selected work
+          </p>
+          <div className="section-head-grid">
+            <h2 className="section-title" id="work-heading">
+              Models I&apos;ve trained.
             </h2>
-            <p className="work-description">
-              Projects spanning full-stack development, machine learning,
-              and algorithmic problem-solving.
+            <p className="section-lede">
+              Four machine learning projects spanning classification, regression,
+              and model comparison — each with the decisions behind the result.
             </p>
           </div>
+        </header>
 
-          {/* Featured project — RentIt gets the most visual space */}
-          {featured && <FeaturedProject project={featured} index={featuredIdx} />}
+        <div className="work-list">
+          {lead && <LeadProject project={lead} index={index++} />}
 
-          {/* Wide project — different composition */}
-          {wide.map((project) => {
-            idx++;
-            return <WideProject key={project.name} project={project} index={idx} />;
-          })}
-
-          {/* Compact projects — side by side on desktop */}
           {compact.length > 0 && (
-            <div className="project-compact-grid">
-              {compact.map((project) => {
-                idx++;
-                return <CompactProject key={project.name} project={project} index={idx} />;
-              })}
+            <div className="project-trio">
+              {compact.map((project) => (
+                <CompactProject key={project.name} project={project} index={index++} />
+              ))}
             </div>
           )}
+
+          <article className="practice" aria-labelledby="practice-heading">
+            <div className="practice-label">
+              <span className="mono">Ongoing</span>
+              <span className="mono">DSA practice</span>
+            </div>
+            <div className="practice-body">
+              <h3 id="practice-heading">{PRACTICE.name}</h3>
+              <p>{PRACTICE.description}</p>
+            </div>
+            <a
+              href={PRACTICE.code}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="View the LeetCode log on GitHub"
+            >
+              View repository
+            </a>
+          </article>
         </div>
       </div>
     </section>

@@ -1,204 +1,168 @@
-import { useEffect, useState, useCallback } from "react";
-import { NAV_ITEMS } from "../data/Content";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CONTACT, NAV_ITEMS } from "../data/Content";
 import ScrollProgress from "./ScrollProgress";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined") {
-      return document.documentElement.getAttribute("data-theme") || "dark";
-    }
-    return "dark";
-  });
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
+  const firstLinkRef = useRef(null);
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 24);
     }
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Sync theme changes if attribute changes externally
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      const current = document.documentElement.getAttribute("data-theme");
-      if (current && current !== theme) {
-        setTheme(current);
-      }
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-    try {
-      localStorage.setItem("theme", nextTheme);
-    } catch (_) {}
-  }, [theme]);
-
-  // Close menu on resize past mobile breakpoint
   useEffect(() => {
     function onResize() {
-      if (window.innerWidth >= 768 && menuOpen) setMenuOpen(false);
+      if (window.innerWidth >= 860) setMenuOpen(false);
     }
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
-  }, [menuOpen]);
+  }, []);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      firstLinkRef.current?.focus();
+    }, 300);
+
+    function onKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !menuRef.current) return;
+
+      const focusable = [
+        toggleRef.current,
+        ...menuRef.current.querySelectorAll("a[href], button"),
+      ].filter(Boolean);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
 
-  const handleNavClick = useCallback(() => {
+  const closeMenu = useCallback(() => {
     setMenuOpen(false);
+    toggleRef.current?.focus();
   }, []);
-
-  // Close on Escape
-  useEffect(() => {
-    if (!menuOpen) return;
-    function onKey(e) {
-      if (e.key === "Escape") setMenuOpen(false);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
 
   return (
     <>
-      <ScrollProgress />
-      <header className={`navbar${scrolled ? " navbar--scrolled" : ""}`}>
-        <a
-          href="#top"
-          className="nav-mark"
-          aria-label="Mohammed Zakwan — back to top"
-        >
-          Zakwan
-        </a>
+      <header className={`site-header${scrolled ? " site-header--scrolled" : ""}`}>
+        <ScrollProgress />
+        <div className="header-inner">
+          <a href="#top" className="wordmark" aria-label="Mohammed Zakwan — back to top">
+            <span>Mohammed</span> <em>Zakwan</em>
+          </a>
 
-        <div className="nav-controls">
-          {/* Desktop nav */}
-          <nav aria-label="Site navigation" className="nav-desktop">
-            <ul className="nav-links" role="list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="header-end">
+            <span className="availability">
+              <span className="availability-dot" aria-hidden="true" />
+              Open to internships
+            </span>
 
-          {/* Theme toggle */}
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark"
-                ? "Switch to light theme"
-                : "Switch to dark theme"
-            }
-            title={
-              theme === "dark"
-                ? "Switch to light theme"
-                : "Switch to dark theme"
-            }
-          >
-            {theme === "dark" ? (
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-          </button>
+            <nav aria-label="Site navigation" className="nav-desktop">
+              <ul className="nav-links" role="list">
+                {NAV_ITEMS.map((item, index) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`}>
+                      <span className="nav-index" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          {/* Mobile hamburger */}
-          <button
-            className="nav-toggle"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-          >
-            <span
-              className={`nav-toggle-bar${menuOpen ? " nav-toggle-bar--open" : ""}`}
-            />
-          </button>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="menu-button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <span className="menu-button-label">{menuOpen ? "Close" : "Menu"}</span>
+              <span className={`menu-icon${menuOpen ? " menu-icon--open" : ""}`} aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile overlay nav */}
       <nav
-        id="mobile-nav"
-        className={`nav-mobile${menuOpen ? " nav-mobile--open" : ""}`}
+        id="mobile-menu"
+        ref={menuRef}
+        className={`mobile-menu${menuOpen ? " mobile-menu--open" : ""}`}
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        <ul className="nav-mobile-links" role="list">
-          {NAV_ITEMS.map((item) => (
+        <div className="mobile-menu-head" aria-hidden="true">
+          <span>Index</span>
+          <span>04 sections</span>
+        </div>
+
+        <ul className="mobile-menu-links" role="list">
+          {NAV_ITEMS.map((item, index) => (
             <li key={item.id}>
               <a
+                ref={index === 0 ? firstLinkRef : undefined}
                 href={`#${item.id}`}
-                onClick={handleNavClick}
+                onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Mobile menu theme button */}
-        <button
-          type="button"
-          className="nav-mobile-theme"
-          onClick={toggleTheme}
-          tabIndex={menuOpen ? 0 : -1}
-        >
-          <span>{theme === "dark" ? "Light theme" : "Dark theme"}</span>
-          <span className="nav-mobile-theme-icon" aria-hidden="true">
-            {theme === "dark" ? "☼" : "☽"}
-          </span>
-        </button>
+        <div className="mobile-menu-foot">
+          <a
+            href={`mailto:${CONTACT.email}`}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+          >
+            {CONTACT.email}
+          </a>
+          <span>Bengaluru, India</span>
+          <span>Open to internships</span>
+        </div>
       </nav>
     </>
   );
