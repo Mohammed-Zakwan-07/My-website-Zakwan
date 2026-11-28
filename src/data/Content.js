@@ -1,11 +1,21 @@
 // All editable content lives here — swap copy, links, and figures
 // without touching any component markup.
 
+export const IDENTITY = {
+  name: "Mohammed Zakwan",
+  shortName: "MZ",
+  role: "ML Engineer",
+  focus: "Machine learning / data systems",
+  location: "Bengaluru, IN",
+  coordinates: "12.9716° N / 77.5946° E",
+  availability: "Open to ML / AI internships",
+};
+
 export const NAV_ITEMS = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "background", label: "Background" },
-  { id: "contact", label: "Contact" },
+  { id: "overview", label: "Overview", index: "01", meta: "Operator" },
+  { id: "projects", label: "Projects", index: "02", meta: "Registry" },
+  { id: "profile", label: "Profile", index: "03", meta: "Record" },
+  { id: "contact", label: "Contact", index: "04", meta: "Channel" },
 ];
 
 export const PROJECTS = [
@@ -18,7 +28,6 @@ export const PROJECTS = [
       "Every model was scored on the same 20% holdout. The decision tree was capped at depth 5 with a minimum of 10 samples per split to keep it from memorising the training set, and the four results were ranked side by side.",
     tech: ["Python", "Scikit-learn", "XGBoost", "Matplotlib"],
     code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/Cancer-classification.py",
-    layout: "lead",
   },
   {
     name: "Computer Price Prediction",
@@ -29,7 +38,6 @@ export const PROJECTS = [
       "Boolean hardware flags were encoded by hand, then residuals and coefficients were inspected to see where the linear model broke down. XGBoost was configured with 300 estimators, depth 4, and a 0.05 learning rate.",
     tech: ["Python", "Pandas", "Scikit-learn", "XGBoost"],
     code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/computer_price_prediction.py",
-    layout: "compact",
   },
   {
     name: "Telecom Churn Prediction",
@@ -40,7 +48,6 @@ export const PROJECTS = [
       "Plan flags were binary-encoded and states one-hot encoded before training. Because churn is the minority class, the confusion matrix and per-class precision and recall were read alongside accuracy.",
     tech: ["Python", "Pandas", "XGBoost", "Seaborn"],
     code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/telecom_churn_prediction.py",
-    layout: "compact",
   },
   {
     name: "Titanic Survival Prediction",
@@ -51,7 +58,6 @@ export const PROJECTS = [
       "XGBoost used 300 estimators, depth 4, subsampling, and L1/L2 penalties; the decision tree's splits were plotted to check what it had learned. Both were scored on the same holdout, then used to classify a sample passenger.",
     tech: ["Python", "Scikit-learn", "XGBoost", "Seaborn"],
     code: "https://github.com/Mohammed-Zakwan-07/AI-ML-programs/blob/main/titanic_survival_prediction_XGboost.py",
-    layout: "compact",
   },
 ];
 
