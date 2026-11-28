@@ -123,8 +123,6 @@ export default function Contact() {
             </span>
             <div>
               <p className="location-city">{IDENTITY.location}</p>
-              <p className="mono location-coords">{IDENTITY.coordinates}</p>
-              <p className="mono location-zone">IST / UTC+5:30</p>
             </div>
           </div>
         </div>

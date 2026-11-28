@@ -1,5 +1,4 @@
 import { IDENTITY } from "../data/Content";
-import useClock from "../hooks/useClock";
 
 const READOUT = {
   overview: ["OPERATOR", "Identity / manifest"],
@@ -11,7 +10,6 @@ const READOUT = {
 const SIGNAL_BARS = [14, 24, 34, 20, 38, 28, 18, 30, 22];
 
 export default function TelemetryRail({ section }) {
-  const { time, date } = useClock();
   const readout = READOUT[section] ?? READOUT.overview;
 
   return (
@@ -22,18 +20,6 @@ export default function TelemetryRail({ section }) {
           <span className="status-dot" aria-hidden="true" />
           LIVE
         </span>
-      </div>
-
-      <div className="tele-block">
-        <span className="tele-key mono">Coordinates</span>
-        <span className="tele-val mono">{IDENTITY.coordinates}</span>
-        <span className="tele-sub mono">Bengaluru / IN</span>
-      </div>
-
-      <div className="tele-block">
-        <span className="tele-key mono">Local time / IST</span>
-        <span className="tele-clock mono">{time}</span>
-        <span className="tele-sub mono">{date}</span>
       </div>
 
       <div className="tele-block">
@@ -80,7 +66,7 @@ export default function TelemetryRail({ section }) {
         </div>
       </div>
 
-      <p className="tele-foot mono">BUILD 2026.11 / REACT</p>
+      <p className="tele-foot mono">BUILD / REACT</p>
     </aside>
   );
 }

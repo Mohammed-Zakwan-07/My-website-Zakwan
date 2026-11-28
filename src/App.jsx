@@ -83,7 +83,7 @@ export default function App() {
           </div>
 
           <footer className="workspace-foot" aria-hidden="true">
-            <span className="mono">ZAKWAN.OS / BUILD 2026.11</span>
+            <span className="mono">ZAKWAN.OS / CONSOLE</span>
             <span className="mono">
               END OF {current.meta.toUpperCase()}
             </span>

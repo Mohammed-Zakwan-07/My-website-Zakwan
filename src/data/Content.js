@@ -7,7 +7,6 @@ export const IDENTITY = {
   role: "ML Engineer",
   focus: "Machine learning / data systems",
   location: "Bengaluru, IN",
-  coordinates: "12.9716° N / 77.5946° E",
   availability: "Open to ML / AI internships",
 };
 

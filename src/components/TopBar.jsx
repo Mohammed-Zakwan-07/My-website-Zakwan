@@ -1,8 +1,6 @@
 import { IDENTITY, NAV_ITEMS } from "../data/Content";
-import useClock from "../hooks/useClock";
 
 export default function TopBar({ section }) {
-  const { time, date } = useClock();
   const current = NAV_ITEMS.find((item) => item.id === section) ?? NAV_ITEMS[0];
 
   return (
@@ -29,13 +27,6 @@ export default function TopBar({ section }) {
         <span className="status-pill mono">
           <span className="status-dot" aria-hidden="true" />
           SYS ONLINE
-        </span>
-        <span className="topbar-clock mono">
-          {time}
-          <span className="clock-zone">IST</span>
-        </span>
-        <span className="topbar-date mono" aria-hidden="true">
-          {date}
         </span>
       </div>
     </header>

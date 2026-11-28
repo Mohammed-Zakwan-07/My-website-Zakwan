@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Crosshair,
   Pulse,
 } from "@phosphor-icons/react";
 import NeuralGraph from "../components/NeuralGraph";
@@ -81,10 +80,6 @@ export default function Overview({ onNavigate }) {
               </div>
             ))}
           </dl>
-          <div className="manifest-signal">
-            <Crosshair size={15} weight="bold" aria-hidden="true" />
-            <span className="mono">{IDENTITY.coordinates}</span>
-          </div>
           <button
             type="button"
             className="btn manifest-cta"
